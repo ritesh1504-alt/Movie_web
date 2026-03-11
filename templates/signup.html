@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+/* Background fade */
+.signup-bg {
+    display: flex;
+    justify-content: center;
+    margin-top: 60px;
+    margin-bottom: 60px;
+}
+
+/* Glass card styling */
+.signup-card {
+    width: 420px;
+    padding: 35px 40px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0px 8px 25px rgba(0,0,0,0.25);
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Title */
+.signup-card h2 {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+/* Better spacing for Django form fields */
+.signup-card form p {
+    margin-bottom: 18px;
+}
+
+/* Input fields modern styling */
+.signup-card input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: none;
+    margin-top: 6px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    outline: none;
+}
+
+.signup-card input:focus {
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 8px #8ab4ff;
+}
+
+/* Button styling */
+.signup-card button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 17px;
+    background: #28a745;
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.signup-card button:hover {
+    background: #1f8c39;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+<div class="signup-bg">
+    <div class="signup-card">
+        <h2>Signup</h2>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button>Create account</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

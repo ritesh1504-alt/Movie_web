@@ -1,0 +1,32 @@
+
+{% extends 'base.html' %}
+{% block title %}{{ movie.title }} - MovieHive{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-4" ><img  src="{{ movie.poster }}" class="img-thumbnail  rounded shadow-sm"></div>
+  <div class="col-md-8">
+    <h2>{{ movie.title }} <small class="text-primary">({{ movie.year }})</small></h2>
+    <p class="text-warning">{{ movie.genre }} • {{ movie.duration }} • Directed by {{ movie.director }}</p>
+    <p>{{ movie.synopsis }}</p>
+    <h5>Reviews ({{ movie.reviews.count }})</h5>
+    {% for r in movie.reviews.all %}
+      <div class="border rounded p-2 mb-2">
+        <strong>{{ r.user.username }}</strong> <span class="text-warning small">• {{ r.created }}</span>
+        <div>Rating: {{ r.rating }}/5</div>
+        <p>{{ r.text }}</p>
+      </div>
+    {% empty %}<p class="text-light">No reviews yet.</p>{% endfor %}
+    <hr>
+    {% if user.is_authenticated %}
+      <h5>Write a review</h5>
+      <form method="post" action="{% url 'add_review' movie.pk %}">{% csrf_token %}
+        <div class="mb-2"><label>Rating</label>{{ form.rating }}</div>
+        <div class="mb-2">{{ form.text }}</div>
+        <button class="btn btn-success">Submit Review</button>
+      </form>
+    {% else %}
+      <div class="alert alert-info">Please <a href="{% url 'login' %}">login</a> to write a review.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,282 @@
+[
+  {
+    "model": "reviews.movie",
+    "pk": 1,
+    "fields": {
+      "title": "Echoes of Tomorrow",
+      "year": 2001,
+      "genre": "Thriller",
+      "duration": "91 min",
+      "director": "Director 1",
+      "poster": "https://via.placeholder.com/600x900.png?text=Echoes+of+Tomorrow",
+      "short": "A short intriguing synopsis for demo.",
+      "synopsis": "This is a demo synopsis for Echoes of Tomorrow. Placeholder content."
+    }
+  },
+  {
+    "model": "reviews.movie",
+    "pk": 2,
+    "fields": {
+      "title": "Midnight Harbor",
+      "year": 2002,
+      "genre": "Romance",
+      "duration": "92 min",
+      "director": "Director 2",
+      "poster": "https://via.placeholder.com/600x900.png?text=Midnight+Harbor",
+      "short": "A short intriguing synopsis for demo.",
+      "synopsis": "This is a demo synopsis for Midnight Harbor. Placeholder content."
+    }
+  },
+  {
+    "model": "reviews.movie",
+    "pk": 3,
+    "fields": {
+      "title": "Silent Symphony",
+      "year": 2003,
+      "genre": "Sci-Fi",
+      "duration": "93 min",
+      "director": "Director 3",
+      "poster": "https://via.placeholder.com/600x900.png?text=Silent+Symphony",
+      "short": "A short intriguing synopsis for demo.",
+      "synopsis": "This is a demo synopsis for Silent Symphony. Placeholder content."
+    }
+  },
+  {
+    "model": "reviews.movie",
+    "pk": 4,
+    "fields": {
+      "title": "Crimson Skies",
+      "year": 2004,
+      "genre": "Action",
+      "duration": "94 min",
+      "director": "Director 4",
+      "poster": "https://via.placeholder.com/600x900.png?text=Crimson+Skies",
+      "short": "A short intriguing synopsis for demo.",
+      "synopsis": "This is a demo synopsis for Crimson Skies. Placeholder content."
+    }
+  },
+  {
+    "model": "reviews.movie",
+    "pk": 5,
+    "fields": {
+      "title": "The Last Lantern",
+      "year": 2005,
+      "genre": "Drama",
+      "duration": "95 min",
+      "director": "Director 5",
+      "poster": "https://via.placeholder.com/600x900.png?text=The+Last+Lantern",
+      "short": "A short intriguing synopsis for demo.",
+      "synopsis": "This is a demo synopsis for The Last Lantern. Placeholder content."
+    }
+  },
+  {
+    "model": "reviews.movie",
+    "pk": 6,
+    "fields": {
+      "title": "Paper Moons",
+      "year": 2006,
+      "genre": "Thriller",
+      "duration": "96 min",
+      "director": "Director 6",
+      "poster": "https://via.placeholder.com/600x900.png?text=Paper+Moons",
+      "short": "A short intriguing synopsis for demo.",
+      "synopsis": "This is a demo synopsis for Paper Moons. Placeholder content."
+    }
+  },
+  {
+    "model": "reviews.movie",
+    "pk": 7,
+    "fields": {
+      "title": "Neon Alley",
+      "year": 2007,
+      "genre": "Romance",
+      "duration": "97 min",
+      "director": "Director 7",
+      "poster": "https://via.placeholder.com/600x900.png?text=Neon+Alley",
+      "short": "A short intriguing synopsis for demo.",
+      "synopsis": "This is a demo synopsis for Neon Alley. Placeholder content."
+    }
+  },
+  {
+    "model": "reviews.movie",
+    "pk": 8,
+    "fields": {
+      "title": "Glass Horizon",
+      "year": 2008,
+      "genre": "Sci-Fi",
+      "duration": "98 min",
+      "director": "Director 8",
+      "poster": "https://via.placeholder.com/600x900.png?text=Glass+Horizon",
+      "short": "A short intriguing synopsis for demo.",
+      "synopsis": "This is a demo synopsis for Glass Horizon. Placeholder content."
+    }
+  },
+  {
+    "model": "reviews.movie",
+    "pk": 9,
+    "fields": {
+      "title": "Broken Compass",
+      "year": 2009,
+      "genre": "Action",
+      "duration": "99 min",
+      "director": "Director 9",
+      "poster": "https://via.placeholder.com/600x900.png?text=Broken+Compass",
+      "short": "A short intriguing synopsis for demo.",
+      "synopsis": "This is a demo synopsis for Broken Compass. Placeholder content."
+    }
+  },
+  {
+    "model": "reviews.movie",
+    "pk": 10,
+    "fields": {
+      "title": "Velvet Storm",
+      "year": 2010,
+      "genre": "Drama",
+      "duration": "100 min",
+      "director": "Director 10",
+      "poster": "https://via.placeholder.com/600x900.png?text=Velvet+Storm",
+      "short": "A short intriguing synopsis for demo.",
+      "synopsis": "This is a demo synopsis for Velvet Storm. Placeholder content."
+    }
+  },
+  {
+    "model": "reviews.movie",
+    "pk": 11,
+    "fields": {
+      "title": "Hidden Chapters",
+      "year": 2011,
+      "genre": "Thriller",
+      "duration": "101 min",
+      "director": "Director 11",
+      "poster": "https://via.placeholder.com/600x900.png?text=Hidden+Chapters",
+      "short": "A short intriguing synopsis for demo.",
+      "synopsis": "This is a demo synopsis for Hidden Chapters. Placeholder content."
+    }
+  },
+  {
+    "model": "reviews.movie",
+    "pk": 12,
+    "fields": {
+      "title": "Wandering Soul",
+      "year": 2012,
+      "genre": "Romance",
+      "duration": "102 min",
+      "director": "Director 12",
+      "poster": "https://via.placeholder.com/600x900.png?text=Wandering+Soul",
+      "short": "A short intriguing synopsis for demo.",
+      "synopsis": "This is a demo synopsis for Wandering Soul. Placeholder content."
+    }
+  },
+  {
+    "model": "reviews.movie",
+    "pk": 13,
+    "fields": {
+      "title": "Iron Orchard",
+      "year": 2013,
+      "genre": "Sci-Fi",
+      "duration": "103 min",
+      "director": "Director 13",
+      "poster": "https://via.placeholder.com/600x900.png?text=Iron+Orchard",
+      "short": "A short intriguing synopsis for demo.",
+      "synopsis": "This is a demo synopsis for Iron Orchard. Placeholder content."
+    }
+  },
+  {
+    "model": "reviews.movie",
+    "pk": 14,
+    "fields": {
+      "title": "Frostbound",
+      "year": 2014,
+      "genre": "Action",
+      "duration": "104 min",
+      "director": "Director 14",
+      "poster": "https://via.placeholder.com/600x900.png?text=Frostbound",
+      "short": "A short intriguing synopsis for demo.",
+      "synopsis": "This is a demo synopsis for Frostbound. Placeholder content."
+    }
+  },
+  {
+    "model": "reviews.movie",
+    "pk": 15,
+    "fields": {
+      "title": "The Quiet Code",
+      "year": 2015,
+      "genre": "Drama",
+      "duration": "105 min",
+      "director": "Director 15",
+      "poster": "https://via.placeholder.com/600x900.png?text=The+Quiet+Code",
+      "short": "A short intriguing synopsis for demo.",
+      "synopsis": "This is a demo synopsis for The Quiet Code. Placeholder content."
+    }
+  },
+  {
+    "model": "reviews.movie",
+    "pk": 16,
+    "fields": {
+      "title": "Moonwalkers",
+      "year": 2016,
+      "genre": "Thriller",
+      "duration": "106 min",
+      "director": "Director 16",
+      "poster": "https://via.placeholder.com/600x900.png?text=Moonwalkers",
+      "short": "A short intriguing synopsis for demo.",
+      "synopsis": "This is a demo synopsis for Moonwalkers. Placeholder content."
+    }
+  },
+  {
+    "model": "reviews.movie",
+    "pk": 17,
+    "fields": {
+      "title": "City of Paper",
+      "year": 2017,
+      "genre": "Romance",
+      "duration": "107 min",
+      "director": "Director 17",
+      "poster": "https://via.placeholder.com/600x900.png?text=City+of+Paper",
+      "short": "A short intriguing synopsis for demo.",
+      "synopsis": "This is a demo synopsis for City of Paper. Placeholder content."
+    }
+  },
+  {
+    "model": "reviews.movie",
+    "pk": 18,
+    "fields": {
+      "title": "Aurora Lines",
+      "year": 2018,
+      "genre": "Sci-Fi",
+      "duration": "108 min",
+      "director": "Director 18",
+      "poster": "https://via.placeholder.com/600x900.png?text=Aurora+Lines",
+      "short": "A short intriguing synopsis for demo.",
+      "synopsis": "This is a demo synopsis for Aurora Lines. Placeholder content."
+    }
+  },
+  {
+    "model": "reviews.movie",
+    "pk": 19,
+    "fields": {
+      "title": "Shadow Harvest",
+      "year": 2019,
+      "genre": "Action",
+      "duration": "109 min",
+      "director": "Director 19",
+      "poster": "https://via.placeholder.com/600x900.png?text=Shadow+Harvest",
+      "short": "A short intriguing synopsis for demo.",
+      "synopsis": "This is a demo synopsis for Shadow Harvest. Placeholder content."
+    }
+  },
+  {
+    "model": "reviews.movie",
+    "pk": 20,
+    "fields": {
+      "title": "Golden Thread",
+      "year": 2020,
+      "genre": "Drama",
+      "duration": "110 min",
+      "director": "Director 20",
+      "poster": "https://via.placeholder.com/600x900.png?text=Golden+Thread",
+      "short": "A short intriguing synopsis for demo.",
+      "synopsis": "This is a demo synopsis for Golden Thread. Placeholder content."
+    }
+  }
+]

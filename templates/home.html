@@ -1,0 +1,36 @@
+
+{% extends 'base.html' %}
+{% block title %}Home - MovieHive{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Movies</h2>
+  <div class="text-muted small">Demo Django • 20 movies included</div>
+</div>
+<div class="row">
+  {% for movie in movies %}
+  <div class="col-md-3 mb-4">
+    <div class="card h-100 shadow-sm">
+      <img src="{{ movie.poster }}" class="card-img-top object-fit-fill" alt="{{ movie.title }}">
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">{{ movie.title }} <small class="text-muted">({{ movie.year }})</small></h5>
+        <p class="small text-muted mb-1">{{ movie.genre }}</p>
+        <p class="card-text small">{{ movie.short }}</p>
+        <div class="mt-auto d-flex justify-content-between align-items-center">
+          <div>{% if movie.avg_rating %}★ {{ movie.avg_rating }} ({{ movie.review_count }}){% else %}—{% endif %}</div>
+          <a href="{% url 'movie_detail' movie.pk %}" class="btn btn-sm btn-primary">View</a>
+        </div>
+      </div>
+
+      
+    </div>
+  </div>
+  {% empty %}<p>No movies found.</p>{% endfor %}
+</div>
+<nav>
+  <ul class="pagination">
+    {% if movies.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ movies.previous_page_number }}{% if q %}&q={{ q }}{% endif %}">Previous</a></li>{% endif %}
+    <li class="page-item disabled"><a class="page-link">Page {{ movies.number }} of {{ movies.paginator.num_pages }}</a></li>
+    {% if movies.has_next %}<li class="page-item"><a class="page-link" href="?page={{ movies.next_page_number }}{% if q %}&q={{ q }}{% endif %}">Next</a></li>{% endif %}
+  </ul>
+</nav>
+{% endblock %}

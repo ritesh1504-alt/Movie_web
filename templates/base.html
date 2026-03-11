@@ -1,0 +1,271 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Movie-Max{% endblock %}</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: Poppins, sans-serif;
+      background: linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+      background-attachment: fixed;
+      color: #fff;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main { flex: 1; }
+
+    .navbar-custom {
+      background: linear-gradient(135deg,#1f1c2c,#928dab);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+    .navbar-custom .nav-link {
+      color: #fff !important;
+      transition: 0.3s;
+    }
+    .navbar-custom .nav-link:hover {
+      color: #ffe680 !important;
+      transform: scale(1.1);
+    }
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: #fff !important;
+      letter-spacing: 1px;
+    }
+
+    /* FOOTER NEW STYLE */
+    footer {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 -6px 25px rgba(0,0,0,0.35);
+      padding: 50px 0 30px;
+      margin-top: auto;
+    }
+
+    footer h5 {
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    footer a {
+      color: #ffe680;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    footer a:hover {
+      letter-spacing: 1px;
+      text-decoration: underline;
+    }
+
+    /* SOCIAL ICONS */
+    .social-icons a {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 10px;
+      font-size: 18px;
+      color: white;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      transition: 0.3s;
+    }
+    .social-icons a:hover {
+      background: #ffe680;
+      color: #000;
+      transform: translateY(-4px) scale(1.1);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.15);
+      margin-top: 30px;
+      padding-top: 10px;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    .modal-content {
+      background: rgba(30,30,30,0.9);
+      color: #eee;
+      border-radius: 12px;
+      border: 1px solid #555;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg,#3f2b96,#a8c0ff);
+      border: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      transition: 0.3s;
+    }
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.6);
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+  <div class="container">
+
+    <a class="navbar-brand" href="{% url 'home' %}">🎬 MovieHive</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+
+      <ul class="navbar-nav me-auto">
+
+        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+        
+
+      </ul>
+
+      <form class="d-flex me-3" method="get" action="{% url 'home' %}">
+        <input name="q" value="{{ q }}" class="form-control me-2" type="search" placeholder="Search movies">
+        <button class="btn btn-outline-light" type="submit">Search</button>
+      </form>
+
+      <ul class="navbar-nav">
+
+        {% if user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link">Hey , {{ user.username }}</a></li>
+
+          <li class="nav-item">
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+              {% csrf_token %}
+              <button class="nav-link btn btn-link p-0" style="color:rgb(241, 47, 47); text-decoration:none;">Logout</button>
+            </form>
+          </li>
+
+          {% if user.is_staff %}
+            <li class="nav-item"><a class="nav-link" href="/admin/">Admin Panel</a></li>
+          {% endif %}
+
+        {% else %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'signup' %}">Signup</a></li>
+        {% endif %}
+
+      </ul>
+
+    </div>
+  </div>
+</nav>
+
+
+<!-- MAIN -->
+<main class="container my-4">
+  {% block content %}
+  {% endblock %}
+</main>
+
+<!-- FOOTER UPDATED -->
+<footer>
+  <div class="container">
+    <div class="row">
+
+      <div class="col-md-4 mb-4">
+        <h5>🎬 MovieHive</h5>
+        <p>Your modern movie review platform.</p>
+
+        <div class="social-icons mt-3">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-twitter"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <h5>Quick Links</h5>
+        <a href="{% url 'home' %}">Home</a><br>
+        <a href="#" data-bs-toggle="modal" data-bs-target="#aboutModal">About</a>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <h5>Contact</h5>
+        <p>stark1507@gmail.com</p>
+      </div>
+
+    </div>
+
+    <div class="text-center footer-bottom">
+      © MovieHive — Ritesh Kumar Pandey
+    </div>
+  </div>
+</footer>
+
+<!-- ICON CDN -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+
+<!-- ABOUT MODAL -->
+<div class="modal fade" id="aboutModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">About MovieHive</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <p>A modern animated Django movie review website with reviews, search and user accounts.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT MODAL -->
+<div class="modal fade" id="contactModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Contact Us</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <form id="contactForm">
+          <div class="mb-3"><input class="form-control" placeholder="Your name"></div>
+          <div class="mb-3"><input class="form-control" placeholder="Email"></div>
+          <div class="mb-3"><textarea class="form-control" rows="4" placeholder="Message"></textarea></div>
+
+          <button class="btn btn-primary w-100" type="button"
+            onclick="document.getElementById('contactForm').innerHTML='<div class=\'alert alert-success\'>Message sent (demo)</div>'">Send</button>
+        </form>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
